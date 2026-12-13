@@ -26,6 +26,12 @@ clients and stop there: the operator owns upgrades, debugging and migration.
 LambdaClass writes all three, so the node can ship as one process with one
 config file, and the tool can keep working after the first start.
 
+The pitch to operators: one program, one config file, and a switch from your
+current client in five minutes. Operators move from a client they already run,
+so migration matters more than a fresh install. For large staking operators
+that convenience is part of what decides which client they run;
+`lambdaclass/staker-intelligence` researches who they are.
+
 ## What it does
 
 1. **One command, one process.** ethrex runs inside the consensus client's
@@ -35,7 +41,8 @@ config file, and the tool can keep working after the first start.
    EIP-3076 slashing-protection history from Lighthouse, Prysm, Teku, Nimbus or
    Lodestar. ethlambda already reads the Lighthouse keystore layout and has
    `ethlambda slashing-protection import`; `ethrex import` drives them and
-   refuses to start a key still active in another client.
+   refuses to start a key still active in another client. Keys held in a
+   remote signer (Web3Signer) stay there; ethlambda already signs through one.
 3. **The whole lifecycle, not just setup.**
    - `ethrex doctor`: sync state, peer count, clock drift, disk headroom, missed
      duties, and what to do about each.
