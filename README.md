@@ -1,4 +1,4 @@
-# ethrex-node
+# ethrex-stack
 
 A complete Ethereum node in one program: the
 [ethrex](https://github.com/lambdaclass/ethrex) execution client, the
