@@ -1,13 +1,22 @@
 # ethrex-stack
 
-A complete Ethereum node in one program: the
-[ethrex](https://github.com/lambdaclass/ethrex) execution client, the
-[ethlambda](https://github.com/lambdaclass/ethlambda) consensus client and the
-ethlambda validator client, set up, run, checked and upgraded with one command.
+A complete Ethereum node in one program, set up, run, checked and upgraded
+with one command:
+
+- [ethrex](https://github.com/lambdaclass/ethrex), the execution client
+- [ethlambda](https://github.com/lambdaclass/ethlambda), the consensus client
+  and validator client
+- [ethrexdb](https://github.com/lambdaclass/ethrexdb), the state database
+  under ethrex, built only for Ethereum's state
+- [ethrex-scan](https://github.com/lambdaclass/ethrex-scan), a block explorer
+  that reads the node's own store, with no separate indexer
+- Later: [Lambda VM](https://github.com/yetanotherco/lambda_vm), to prove the
+  blocks the node executes
 
 ```sh
 ethrex up --network mainnet              # full node: execution + consensus
 ethrex up --network mainnet --validator  # plus the validator client
+ethrex up --network mainnet --explorer   # plus ethrex-scan
 ethrex doctor                            # is the node healthy, and if not, why
 ethrex upgrade                           # move to a new release, with rollback
 ethrex import --from lighthouse <dir>    # bring keys and slashing history over
@@ -51,7 +60,12 @@ that convenience is part of what decides which client they run;
    - Writes and installs a systemd unit.
 4. **MEV defaults.** Builder and relay settings with sensible defaults, mapped
    onto ethlambda's `--builder-proposals` and builder flags.
-5. **Installs the ways operators already use.** The ethrex APT repo, the
+5. **An explorer on your own node.** ethrex-scan serves blocks, transactions
+   and accounts straight from the node's store, so an operator sees their own
+   chain without trusting a third-party explorer.
+6. **Proving, later.** Once Lambda VM is ready, the node can prove the blocks
+   it executes and publish the proofs.
+7. **Installs the ways operators already use.** The ethrex APT repo, the
    DAppNode package, a Nix flake and a `curl | sh` installer.
 
 ## What it does not do
@@ -60,7 +74,7 @@ that convenience is part of what decides which client they run;
   each usable on its own and with other teams' clients.
 - **No other teams' clients.** Supporting every client is what makes a generic
   tool shallow. Pair ethrex or ethlambda with another client the usual way.
-- **No builder, relay or explorer.** Different people run those. This repo is
+- **No builder or relay.** Different people run those. This repo is
   what one staker or RPC operator runs on one machine.
 
 ## Why a separate repo
