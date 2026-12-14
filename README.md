@@ -10,6 +10,9 @@ with one command:
   under ethrex, built only for Ethereum's state
 - [ethrex-scan](https://github.com/lambdaclass/ethrex-scan), a block explorer
   served by the node itself
+- [Commit-Boost](https://github.com/Commit-Boost/commit-boost-client), the
+  validator sidecar for MEV-Boost and other proposer commitments, on by
+  default when the validator runs
 - Later: [Lambda VM](https://github.com/yetanotherco/lambda_vm), to prove the
   blocks the node executes
 
@@ -58,8 +61,13 @@ that convenience is part of what decides which client they run;
    - `ethrex upgrade`: a verified release download, a stop and a restart, and
      a rollback if the new version does not come up healthy.
    - Writes and installs a systemd unit.
-4. **MEV defaults.** Builder and relay settings with sensible defaults, mapped
-   onto ethlambda's `--builder-proposals` and builder flags.
+4. **Commit-Boost by default.** With `--validator`, ethlambda's builder flags
+   point at Commit-Boost's PBS module, which talks to the relays, so MEV-Boost
+   works with no extra setup. Commit-Boost is Rust like the rest of the stack,
+   so its PBS module runs inside the node process instead of as another
+   container. The relay list ships with sensible defaults. Other Commit-Boost
+   modules, such as preconfirmations and inclusion lists, are opt-in.
+   `--no-commit-boost` builds blocks locally instead.
 5. **An explorer on your own node.** ethrex-scan reads ethrex and ethlambda
    over local IPC today, and the node's store directly later, so an operator
    sees their own chain without trusting a third-party explorer.
