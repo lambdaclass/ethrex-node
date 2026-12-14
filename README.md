@@ -9,7 +9,7 @@ with one command:
 - [ethrexdb](https://github.com/lambdaclass/ethrexdb), the state database
   under ethrex, built only for Ethereum's state
 - [ethrex-scan](https://github.com/lambdaclass/ethrex-scan), a block explorer
-  that reads the node's own store, with no separate indexer
+  served by the node itself
 - Later: [Lambda VM](https://github.com/yetanotherco/lambda_vm), to prove the
   blocks the node executes
 
@@ -60,9 +60,9 @@ that convenience is part of what decides which client they run;
    - Writes and installs a systemd unit.
 4. **MEV defaults.** Builder and relay settings with sensible defaults, mapped
    onto ethlambda's `--builder-proposals` and builder flags.
-5. **An explorer on your own node.** ethrex-scan serves blocks, transactions
-   and accounts straight from the node's store, so an operator sees their own
-   chain without trusting a third-party explorer.
+5. **An explorer on your own node.** ethrex-scan reads ethrex and ethlambda
+   over local IPC today, and the node's store directly later, so an operator
+   sees their own chain without trusting a third-party explorer.
 6. **Proving, later.** Once Lambda VM is ready, the node can prove the blocks
    it executes and publish the proofs.
 7. **Installs the ways operators already use.** The ethrex APT repo, the
